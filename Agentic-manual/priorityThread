@@ -1,0 +1,23 @@
+Thread name: `priorityThread`
+
+Owner: Priority Agent
+
+Purpose:
+Receive the cleaned task list, assign urgency, importance, and category signals, and return scored tasks for scheduling.
+
+Input:
+- Cleaned task list from `intakeThread`
+- Urgency hints such as `today`, `urgent`, `tomorrow`, or `Friday`
+
+Decision:
+- Determine which tasks are urgent, important, vague, or missing owner details
+- Assign category and priority signals that can guide scheduling
+
+Output:
+- Scored task list with urgency, importance, category, and review-risk signals
+
+Next handoff:
+- Send scored tasks to `scheduleThread`
+
+Completion rule:
+- The thread is complete only when each cleaned task has enough priority information for Scheduling Agent to place it on the board.

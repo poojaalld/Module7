@@ -1,0 +1,24 @@
+Thread name: `reviewThread`
+
+Owner: Review Agent
+
+Purpose:
+Receive the draft board, check it for planning risks, and return findings that the coordinator can use before publishing the final answer.
+
+Input:
+- Draft task board from `scheduleThread`
+- Task details that may reveal vague work, overloaded lanes, or missing owner information
+
+Decision:
+- Determine whether the `today` lane is overloaded
+- Identify vague tasks or tasks missing recipient or owner details
+- Decide whether warnings should be sent to Coordinator Agent
+
+Output:
+- Review findings and warnings for risky or unclear tasks
+
+Next handoff:
+- Send review findings to `coordinatorThread`
+
+Completion rule:
+- The thread is complete only when the draft board has been checked and the review findings are ready for the coordinator handoff.

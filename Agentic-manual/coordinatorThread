@@ -1,0 +1,27 @@
+Thread name: `coordinatorThread`
+
+Owner: Coordinator Agent
+
+Purpose:
+Receive all specialist handoffs, apply review notes, and publish the final coordinated task board as the only final answer.
+
+Input:
+- Cleaned tasks from `intakeThread`
+- Scored tasks from `priorityThread`
+- Draft board from `scheduleThread`
+- Review findings from `reviewThread`
+
+Decision:
+- Determine which review notes must be applied before publication
+- Preserve useful scheduling while annotating risky tasks that need clarification
+- Decide the final coordinated board that should be returned
+
+Output:
+- Final reviewed board with `today`, `thisWeek`, and `later` lanes
+- Final coordinated response for the learner
+
+Next handoff:
+- None. This thread publishes the final answer directly.
+
+Completion rule:
+- The thread is complete only when the final board combines every specialist handoff and Coordinator Agent is the only agent that publishes the completed result.

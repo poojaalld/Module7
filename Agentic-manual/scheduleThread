@@ -1,0 +1,22 @@
+Thread name: `scheduleThread`
+
+Owner: Scheduling Agent
+
+Purpose:
+Receive scored tasks, place them into time lanes, and produce the first draft of the task board.
+
+Input:
+- Scored task list from `priorityThread`
+
+Decision:
+- Determine whether each task belongs in `today`, `thisWeek`, or `later`
+- Use priority score first, then urgency hints, to guide placement
+
+Output:
+- Draft task board with `today`, `thisWeek`, and `later` lanes
+
+Next handoff:
+- Send the draft board to `reviewThread`
+
+Completion rule:
+- The thread is complete only when every scored task has been placed on the draft board and the board is ready for review.

@@ -1,0 +1,23 @@
+Thread name: `intakeThread`
+
+Owner: Intake Agent
+
+Purpose:
+Receive the raw to-do list, remove empty or noisy entries, and return a cleaned task list that later agents can use.
+
+Input:
+- Raw to-do text provided as free-form input
+- Mixed task phrasing that may include empty lines, bullets, commas, or semicolon-separated items
+
+Decision:
+- Determine which lines should be accepted as valid tasks
+- Normalize the input into explicit task items for downstream processing
+
+Output:
+- Cleaned task list with one explicit item per task
+
+Next handoff:
+- Send the cleaned task list to `priorityThread`
+
+Completion rule:
+- The thread is complete only when the raw input has been turned into a usable cleaned task list for Priority Agent.

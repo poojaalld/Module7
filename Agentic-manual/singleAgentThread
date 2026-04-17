@@ -1,0 +1,26 @@
+Thread name: `singleAgentThread`
+
+Owner: Skill Workflow Designer Agent
+
+Purpose:
+Receive a workflow requirement, design the correct workflow contract, validate that the contract is internally consistent, and return the final skill design.
+
+Input:
+- Workflow goal or problem to solve
+- Expected output and constraints
+- Any stated preference for single-agent or multi-agent design
+- Any required roles, handoffs, output fields, or implementation notes
+
+Decision:
+- Determine whether the requirement is best handled as a single-agent or multi-agent workflow
+- Decide the correct skill name, role structure, thread model, ordered steps, final output definition, and success criteria
+
+Output:
+- Completed skill contract
+- Short implementation alignment checklist
+
+Next handoff:
+- None. This thread returns the final answer directly.
+
+Completion rule:
+- The thread is complete only when the returned skill contract and checklist match the same workflow design and can be used by the prompt, backend metadata, or workflow configuration without ambiguity.
