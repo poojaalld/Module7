@@ -1,0 +1,251 @@
+:root {
+  color-scheme: light;
+  --page-bg: #f6f8ff;
+  --stage-bg: #e9efff;
+  --card-bg: #ffffff;
+  --ink: #0f1025;
+  --muted: #6d7290;
+  --brand: #4b52da;
+  --field-bg: #f3f4f8;
+  --field-border: #ebedf3;
+  --button-bg: #08081d;
+  --button-text: #f7f8ff;
+  --shadow: 0 18px 40px rgba(88, 97, 165, 0.13);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--page-bg);
+  color: var(--ink);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.page-shell {
+  padding: 36px;
+}
+
+.todo-stage {
+  min-height: calc(100vh - 72px);
+  padding: 18px 18px 80px;
+  background: var(--stage-bg);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+.hero {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.brand,
+.subtitle,
+.field-label,
+.empty-state,
+.task-meta {
+  margin: 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--brand);
+  font-size: clamp(2.8rem, 2vw + 2rem, 4.25rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 0.62em;
+  height: 0.62em;
+  border: 4px solid currentColor;
+  border-radius: 0.12em;
+  position: relative;
+  transform: translateY(0.02em);
+}
+
+.brand-check {
+  width: 0.28em;
+  height: 0.16em;
+  border-left: 4px solid currentColor;
+  border-bottom: 4px solid currentColor;
+  transform: rotate(-45deg) translate(-0.02em, -0.05em);
+}
+
+.subtitle {
+  margin-top: 10px;
+  color: #3f4d73;
+  font-size: 0.94rem;
+}
+
+.card {
+  width: min(100%, 760px);
+  margin-top: 26px;
+  padding: 22px 24px 24px;
+  border: 1px solid rgba(155, 166, 221, 0.14);
+  background: var(--card-bg);
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(88, 97, 165, 0.18);
+}
+
+.todo-form {
+  display: grid;
+  gap: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 10px;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  color: #05081c;
+}
+
+.field-label-strong {
+  font-weight: 700;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid transparent;
+  background: var(--field-bg);
+  border-radius: 12px;
+  padding: 0 18px;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+input::placeholder {
+  color: #7381a4;
+}
+
+input:focus,
+select:focus,
+.submit-button:focus {
+  outline: 2px solid #93a2ff;
+  outline-offset: 2px;
+}
+
+.submit-button {
+  min-height: 54px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-weight: 700;
+  font-size: 0.98rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.button-plus {
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  position: relative;
+}
+
+.button-plus::before,
+.button-plus::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.button-plus::before {
+  width: 0.55rem;
+  height: 0.12rem;
+}
+
+.button-plus::after {
+  width: 0.12rem;
+  height: 0.55rem;
+}
+
+.task-panel {
+  width: min(100%, 760px);
+  margin-top: 72px;
+}
+
+.task-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-item {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(155, 166, 221, 0.24);
+  box-shadow: 0 10px 24px rgba(88, 97, 165, 0.09);
+}
+
+.task-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.task-meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.empty-state {
+  text-align: center;
+  color: #5e6f95;
+  font-size: 0.98rem;
+}
+
+@media (max-width: 700px) {
+  .page-shell {
+    padding: 16px;
+  }
+
+  .todo-stage {
+    min-height: calc(100vh - 32px);
+    padding: 28px 14px 56px;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .task-panel {
+    margin-top: 40px;
+  }
+}
