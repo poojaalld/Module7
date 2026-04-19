@@ -1,6 +1,8 @@
 const cors = require("cors");
 const express = require("express");
 const {
+  runManualMultiAgentTodoApp,
+  runSkillDrivenTodoApp,
   runMultiAgentWorkflow,
   runSingleAgentWorkflow
 } = require("./workflow");
@@ -24,6 +26,28 @@ app.post("/api/single-agent/todos", (req, res) => {
   }
 
   res.json(runSingleAgentWorkflow(text));
+});
+
+app.post("/api/skill-agent/todos", (req, res) => {
+  const text = typeof req.body.text === "string" ? req.body.text : "";
+
+  if (!text.trim()) {
+    res.status(400).json({ error: "Add a to-do list before running the workflow." });
+    return;
+  }
+
+  res.json(runSkillDrivenTodoApp(text));
+});
+
+app.post("/api/manual-multi-agent/todos", (req, res) => {
+  const text = typeof req.body.text === "string" ? req.body.text : "";
+
+  if (!text.trim()) {
+    res.status(400).json({ error: "Add a to-do list before running the workflow." });
+    return;
+  }
+
+  res.json(runManualMultiAgentTodoApp(text));
 });
 
 app.post("/api/multi-agent/todos", (req, res) => {

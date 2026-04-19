@@ -1,0 +1,11 @@
+{
+  "name": "figma-design-todo-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend entry scripts for the Figma-design todo app.",
+  "scripts": {
+    "start": "node ../backend/src/server.js",
+    "dev": "node --watch ../backend/src/server.js",
+    "check": "node --check app.js"
+  }
+}

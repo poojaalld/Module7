@@ -21,9 +21,21 @@ Use this README as the student guide:
 This repo also includes a worked single-agent example:
 
 ```text
-Agentic-manual/SKILL.md
-Agentic-manual/singleAgentThread
-Agentic-manual/single-agent-workflow.md
+Agentic-manual/single-agent/SKILL.md
+Agentic-manual/single-agent/singleAgentThread
+Agentic-manual/single-agent/single-agent-workflow.md
+```
+
+It also includes a worked multi-agent example:
+
+```text
+Agentic-manual/multi-agent/SKILL.md
+Agentic-manual/multi-agent/multi-agent-workflow.md
+Agentic-manual/multi-agent/intakeThread
+Agentic-manual/multi-agent/priorityThread
+Agentic-manual/multi-agent/scheduleThread
+Agentic-manual/multi-agent/reviewThread
+Agentic-manual/multi-agent/coordinatorThread
 ```
 
 Do not replace the whole `SKILL.md` file at once. Change one section, check whether the workflow still makes sense, and then make the next change.

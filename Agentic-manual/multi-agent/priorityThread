@@ -1,0 +1,30 @@
+priorityThread
+==============
+
+Purpose
+-------
+This thread scores the cleaned tasks so the workflow can decide what matters first.
+
+Agent
+-----
+`Priority Agent`
+
+Input
+-----
+Cleaned task list from `intakeThread`.
+
+Decision
+--------
+- Which tasks are urgent?
+- Which tasks are important?
+- Which category best fits each task?
+- What priority should each task receive?
+
+Output
+------
+- scored tasks with category, urgency, importance, and priority
+- handoff to `scheduleThread`
+
+Stage Focus
+-----------
+Planning the work before scheduling it.

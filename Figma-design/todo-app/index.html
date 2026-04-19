@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Figma Todo App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Figma Make inspired</p>
+          <h1>Todo</h1>
+          <p class="hero-text">
+            A local todo project built inside <code>Figma-design</code>, following the editorial
+            look and soft palette from the shared Figma reference.
+          </p>
+          <div class="hero-actions">
+            <button class="ghost-button" type="button" data-filter-shortcut="active">Active</button>
+            <button class="solid-button" type="button" data-filter-shortcut="important">Important</button>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <p class="eyebrow">Overview</p>
+          <div class="stat-grid">
+            <article class="stat-card">
+              <span>All tasks</span>
+              <strong data-stat="all">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>In progress</span>
+              <strong data-stat="active">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Important</span>
+              <strong data-stat="important">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Completed</span>
+              <strong data-stat="completed">0</strong>
+            </article>
+          </div>
+          <p class="hero-note">
+            Tasks are saved in your browser, so the board stays in place between refreshes.
+          </p>
+        </aside>
+      </section>
+
+      <section class="workspace">
+        <form class="composer" id="task-form">
+          <div class="section-heading">
+            <p class="eyebrow">New task</p>
+            <h2>Make the day visible</h2>
+          </div>
+
+          <label class="field">
+            <span>Task title</span>
+            <input id="task-title" type="text" placeholder="Write the next thing to finish" required />
+          </label>
+
+          <label class="field">
+            <span>Notes</span>
+            <textarea id="task-notes" rows="4" placeholder="Add a reminder, context, or detail"></textarea>
+          </label>
+
+          <div class="composer-row">
+            <label class="field">
+              <span>List</span>
+              <select id="task-category">
+                <option value="Today">Today</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+              </select>
+            </label>
+
+            <label class="checkbox-field">
+              <input id="task-important" type="checkbox" />
+              <span>Mark as important</span>
+            </label>
+          </div>
+
+          <button class="solid-button submit-button" type="submit">Add task</button>
+        </form>
+
+        <section class="board-panel" aria-label="Todo board">
+          <div class="board-toolbar">
+            <div class="section-heading">
+              <p class="eyebrow">Task board</p>
+              <h2>Curated for today</h2>
+            </div>
+
+            <div class="filter-row" aria-label="Task filters">
+              <button class="filter-pill active" type="button" data-filter="all">All</button>
+              <button class="filter-pill" type="button" data-filter="active">Active</button>
+              <button class="filter-pill" type="button" data-filter="important">Important</button>
+              <button class="filter-pill" type="button" data-filter="completed">Completed</button>
+            </div>
+          </div>
+
+          <div class="task-groups" id="task-groups"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

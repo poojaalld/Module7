@@ -1,0 +1,526 @@
+:root {
+  color: #1b1813;
+  background: #f7f8f2;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  --ink: #1b1813;
+  --paper: #f7f8f2;
+  --panel: #fffdf8;
+  --line: #d8d4c8;
+  --mist: #eef3df;
+  --petal: #f8d9d2;
+  --mint: #dcecc0;
+  --sun: #efbb53;
+  --shadow: 0 22px 60px rgba(48, 41, 26, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(248, 217, 210, 0.72), transparent 28%),
+    radial-gradient(circle at top right, rgba(220, 236, 192, 0.82), transparent 30%),
+    var(--paper);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #98b86b;
+  outline-offset: 2px;
+}
+
+.app-shell {
+  display: grid;
+  gap: 32px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px);
+}
+
+.hero,
+.workspace {
+  display: grid;
+  gap: 22px;
+}
+
+.hero {
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+  align-items: start;
+}
+
+.hero-copy,
+.hero-card,
+.composer,
+.board-panel {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 253, 248, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.hero-copy {
+  padding: clamp(28px, 5vw, 56px);
+}
+
+.hero-card,
+.composer,
+.board-panel {
+  padding: clamp(22px, 4vw, 34px);
+}
+
+.eyebrow,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  font-size: clamp(72px, 13vw, 146px);
+  line-height: 0.9;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: clamp(30px, 4vw, 56px);
+  line-height: 0.95;
+}
+
+h3 {
+  font-size: 28px;
+}
+
+code {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.92em;
+}
+
+.hero-text,
+.hero-note,
+.task-notes,
+.empty-state {
+  color: #474236;
+}
+
+.hero-text {
+  max-width: 620px;
+  font-size: 18px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.solid-button,
+.ghost-button,
+.filter-pill,
+.delete-button,
+.star-button {
+  border-radius: 999px;
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.solid-button,
+.ghost-button {
+  min-height: 48px;
+  padding: 0 18px;
+}
+
+.solid-button:hover,
+.ghost-button:hover,
+.filter-pill:hover,
+.delete-button:hover,
+.star-button:hover {
+  transform: translateY(-1px);
+}
+
+.solid-button {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.ghost-button {
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+.hero-card {
+  display: grid;
+  gap: 18px;
+  background:
+    linear-gradient(180deg, rgba(220, 236, 192, 0.66), rgba(255, 253, 248, 0.95)),
+    var(--panel);
+}
+
+.stat-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stat-card {
+  display: grid;
+  gap: 6px;
+  border: 1px solid rgba(27, 24, 19, 0.14);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 18px;
+}
+
+.stat-card span {
+  color: #605846;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.stat-card strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1;
+}
+
+.workspace {
+  grid-template-columns: minmax(300px, 0.88fr) minmax(0, 1.12fr);
+}
+
+.composer {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  background:
+    linear-gradient(180deg, rgba(239, 243, 223, 0.92), rgba(255, 253, 248, 0.96)),
+    var(--panel);
+}
+
+.section-heading,
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field span,
+.checkbox-field span {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.field input,
+.field textarea,
+.field select,
+.task-meta select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  padding: 14px 16px;
+}
+
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.composer-row {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+.checkbox-field {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.checkbox-field input,
+.task-check input {
+  accent-color: var(--ink);
+}
+
+.submit-button {
+  justify-self: start;
+  min-width: 140px;
+}
+
+.board-panel {
+  display: grid;
+  gap: 24px;
+}
+
+.board-toolbar {
+  display: grid;
+  gap: 18px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-pill {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  min-height: 42px;
+  padding: 0 16px;
+}
+
+.filter-pill.active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.task-groups {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.task-group {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(247, 248, 242, 0.92)),
+    #fff;
+}
+
+.task-group[data-group="Today"] {
+  background:
+    linear-gradient(180deg, rgba(248, 217, 210, 0.2), rgba(255, 255, 255, 0.92)),
+    #fff;
+}
+
+.task-group[data-group="Work"] {
+  background:
+    linear-gradient(180deg, rgba(239, 187, 83, 0.15), rgba(255, 255, 255, 0.92)),
+    #fff;
+}
+
+.task-group[data-group="Personal"] {
+  background:
+    linear-gradient(180deg, rgba(220, 236, 192, 0.42), rgba(255, 255, 255, 0.92)),
+    #fff;
+}
+
+.task-group-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.task-group-header span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.task-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.task-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(27, 24, 19, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.task-card.completed {
+  opacity: 0.82;
+}
+
+.task-card-top {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.task-check {
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  flex: 1;
+}
+
+.task-check input {
+  margin-top: 4px;
+}
+
+.task-check span {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.task-card.completed .task-check span {
+  color: #6e685d;
+  text-decoration: line-through;
+}
+
+.task-notes {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-meta select {
+  max-width: 150px;
+  padding: 10px 12px;
+}
+
+.delete-button,
+.star-button {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+
+.delete-button {
+  min-height: 38px;
+  padding: 0 14px;
+}
+
+.star-button {
+  min-width: 42px;
+  min-height: 42px;
+  font-size: 20px;
+}
+
+.star-button.active {
+  border-color: #d79a14;
+  background: #fff1c7;
+  color: #9a6800;
+}
+
+.done-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--mist);
+  color: #4e5c34;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.empty-state {
+  padding: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+@media (max-width: 1080px) {
+  .hero,
+  .workspace,
+  .task-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: clamp(60px, 21vw, 94px);
+  }
+
+  .composer-row {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .task-card-top,
+  .task-meta {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .task-meta select,
+  .delete-button {
+    max-width: none;
+    width: 100%;
+  }
+
+  .submit-button,
+  .solid-button,
+  .ghost-button {
+    width: 100%;
+    justify-self: stretch;
+  }
+}

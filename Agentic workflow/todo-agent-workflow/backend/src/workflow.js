@@ -10,6 +10,94 @@ const URGENT_WORDS = ["today", "urgent", "asap", "now", "tonight", "deadline"];
 const SOON_WORDS = ["tomorrow", "soon", "week", "friday", "monday", "next"];
 const VAGUE_WORDS = ["stuff", "things", "misc", "something", "later"];
 
+const TODO_SKILL = {
+  name: "Todo Single-Agent Planner",
+  description:
+    "A reusable skill contract for turning raw to-do text into a reviewed board grouped into today, thisWeek, and later.",
+  role: "Todo Planning Agent",
+  thread: "singleAgentThread",
+  instructions: [
+    "Read and clean the raw to-do input.",
+    "Add planning metadata such as category, urgency, importance, and priority.",
+    "Build the first board grouped into today, thisWeek, and later.",
+    "Review the plan for overload, vague tasks, and missing owner details.",
+    "Annotate risky tasks and publish the final board in one continuous thread."
+  ],
+  successCriteria: [
+    "Only one agent is used.",
+    "Only one thread is used.",
+    "The final board is grouped into today, thisWeek, and later.",
+    "Review warnings are visible when the plan needs clarification."
+  ]
+};
+
+const TODO_MULTI_AGENT_SKILL = {
+  name: "Todo Multi-Agent Planning Team",
+  description:
+    "A reusable multi-agent skill contract for cleaning, scoring, scheduling, reviewing, and publishing a todo board.",
+  roles: [
+    "Intake Agent",
+    "Priority Agent",
+    "Scheduling Agent",
+    "Review Agent",
+    "Coordinator Agent"
+  ],
+  threads: [
+    "intakeThread",
+    "priorityThread",
+    "scheduleThread",
+    "reviewThread",
+    "coordinatorThread"
+  ],
+  instructions: [
+    "Intake Agent cleans the raw to-do input and returns a task list.",
+    "Priority Agent adds urgency, importance, priority, and category signals.",
+    "Scheduling Agent places tasks into today, thisWeek, and later.",
+    "Review Agent checks the draft board for overload, vagueness, and missing ownership details.",
+    "Coordinator Agent merges the handoffs and publishes the final board."
+  ],
+  successCriteria: [
+    "Each role has a matching named thread.",
+    "Every handoff passes a useful output to the next stage.",
+    "Only the Coordinator Agent publishes the completed answer.",
+    "The final board is grouped into today, thisWeek, and later."
+  ]
+};
+
+const TODO_MULTI_AGENT_BLUEPRINT = {
+  workflowType: "multi-agent",
+  finalPublishingThread: "coordinatorThread",
+  summary:
+    "Specialist agents collaborate through named handoff threads before a coordinator publishes the final to-do plan.",
+  threadMap: [
+    {
+      name: "intakeThread",
+      agent: "Intake Agent",
+      responsibility: "Turn raw to-do text into a clean task list."
+    },
+    {
+      name: "priorityThread",
+      agent: "Priority Agent",
+      responsibility: "Score tasks with urgency, importance, priority, and category signals."
+    },
+    {
+      name: "scheduleThread",
+      agent: "Scheduling Agent",
+      responsibility: "Build the first board grouped into today, thisWeek, and later."
+    },
+    {
+      name: "reviewThread",
+      agent: "Review Agent",
+      responsibility: "Check for overload, vague work, and missing owner details."
+    },
+    {
+      name: "coordinatorThread",
+      agent: "Coordinator Agent",
+      responsibility: "Merge specialist handoffs and publish the final board."
+    }
+  ]
+};
+
 function runSingleAgentWorkflow(rawText) {
   const parsed = parseTodos(rawText);
   const planned = enrichTodos(parsed);
@@ -74,6 +162,28 @@ function runSingleAgentWorkflow(rawText) {
     ],
     board: adjustedBoard,
     review
+  };
+}
+
+function runSkillDrivenTodoApp(rawText) {
+  const workflow = runSingleAgentWorkflow(rawText);
+
+  return {
+    ...workflow,
+    mode: "skill-agent",
+    appTitle: "Skill-Driven To-Do App",
+    skill: TODO_SKILL,
+    agent: {
+      name: "Todo Planning Agent",
+      type: "single agent",
+      responsibility:
+        "Execute the whole todo-planning workflow by following the skill contract from input to reviewed board."
+    },
+    threadModel: {
+      name: "singleAgentThread",
+      summary:
+        "One continuous thread holds the complete reasoning trail, stage history, and final answer."
+    }
   };
 }
 
@@ -142,6 +252,18 @@ function runMultiAgentWorkflow(rawText) {
     threads,
     board: adjustedBoard,
     review
+  };
+}
+
+function runManualMultiAgentTodoApp(rawText) {
+  const workflow = runMultiAgentWorkflow(rawText);
+
+  return {
+    ...workflow,
+    mode: "manual-multi-agent",
+    appTitle: "Manual Multi-Agent To-Do App",
+    skill: TODO_MULTI_AGENT_SKILL,
+    workflowBlueprint: TODO_MULTI_AGENT_BLUEPRINT
   };
 }
 
@@ -277,6 +399,8 @@ function summarizeBoard(board) {
 }
 
 module.exports = {
+  runManualMultiAgentTodoApp,
   runMultiAgentWorkflow,
-  runSingleAgentWorkflow
+  runSingleAgentWorkflow,
+  runSkillDrivenTodoApp
 };
