@@ -1,0 +1,34 @@
+[
+  {
+    "id": "todo-1776592716247-ff2f5f",
+    "title": "test",
+    "dueDate": "2026-04-22",
+    "priority": "High",
+    "completed": false,
+    "createdAt": "2026-04-19T09:58:36.247Z"
+  },
+  {
+    "id": "seed-1",
+    "title": "Finish homepage redesign",
+    "dueDate": "2026-04-20",
+    "priority": "High",
+    "completed": false,
+    "createdAt": "2026-04-19T09:00:00.000Z"
+  },
+  {
+    "id": "seed-2",
+    "title": "Prepare sprint review notes",
+    "dueDate": "2026-04-22",
+    "priority": "Medium",
+    "completed": false,
+    "createdAt": "2026-04-19T09:15:00.000Z"
+  },
+  {
+    "id": "seed-3",
+    "title": "Book dentist appointment",
+    "dueDate": "2026-04-18",
+    "priority": "Low",
+    "completed": true,
+    "createdAt": "2026-04-19T08:30:00.000Z"
+  }
+]

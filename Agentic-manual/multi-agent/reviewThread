@@ -1,0 +1,29 @@
+reviewThread
+============
+
+Purpose
+-------
+This thread checks the draft board for risk and quality issues before publication.
+
+Agent
+-----
+`Review Agent`
+
+Input
+-----
+Draft board from `scheduleThread`.
+
+Decision
+--------
+- Is the `today` lane overloaded?
+- Are any tasks vague?
+- Are any tasks missing owner or recipient details?
+
+Output
+------
+- review warnings or approval
+- handoff to `coordinatorThread`
+
+Stage Focus
+-----------
+Reviewing the draft plan before final publication.

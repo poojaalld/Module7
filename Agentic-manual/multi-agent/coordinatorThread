@@ -1,0 +1,33 @@
+coordinatorThread
+=================
+
+Purpose
+-------
+This thread merges the specialist handoffs and publishes the final to-do plan.
+
+Agent
+-----
+`Coordinator Agent`
+
+Input
+-----
+- cleaned task understanding from `intakeThread`
+- scored task planning from `priorityThread`
+- draft board from `scheduleThread`
+- review findings from `reviewThread`
+
+Decision
+--------
+- Which review notes should be applied?
+- Can the board be published as-is?
+- How should the final answer present the specialist contributions?
+
+Output
+------
+- final task board grouped into `today`, `thisWeek`, and `later`
+- completed workflow record
+- published final answer
+
+Stage Focus
+-----------
+Adjusting and completing the workflow after receiving all handoffs.

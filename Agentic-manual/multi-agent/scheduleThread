@@ -1,0 +1,29 @@
+scheduleThread
+==============
+
+Purpose
+-------
+This thread turns scored tasks into a draft task board.
+
+Agent
+-----
+`Scheduling Agent`
+
+Input
+-----
+Scored task list from `priorityThread`.
+
+Decision
+--------
+- Which tasks belong in `today`?
+- Which tasks belong in `thisWeek`?
+- Which tasks belong in `later`?
+
+Output
+------
+- draft board grouped into `today`, `thisWeek`, and `later`
+- handoff to `reviewThread`
+
+Stage Focus
+-----------
+Executing the first scheduling decision.

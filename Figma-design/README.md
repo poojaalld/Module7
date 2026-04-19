@@ -1,18 +1,55 @@
 # Figma Design
 
-Local recreation of the public Figma Sites design:
+This folder contains the design reference files plus a runnable end-to-end todo
+application built from that visual direction.
 
-https://www.figma.com/site/r99u5Pad24nAG9PDffEtps/my-website?t=3I8Kydck8rMOoXP6-0
+## Design References
 
-Open `index.html` in a browser to view the static implementation.
+- `index.html` and `styles.css` are the original local recreation of the public
+  Figma Sites design.
+- `todo.html` is the earlier local page with the Figma Make embed.
+- `assets/`, `thumbnail.png`, `thumbnail-large.png`, and `todo-thumbnail.png`
+  are kept as local visual references.
 
-The downloaded `thumbnail.png` and `thumbnail-large.png` files are kept as
-visual references from the Figma source. Cropped image assets live in `assets/`.
+## End-to-End Todo App
 
-## Todo
+The real app now lives in:
 
-The Figma Make Todo design is included at:
+- `frontend/` - Figma-inspired UI
+- `backend/` - Node server, JSON API, and file persistence
 
-https://www.figma.com/make/CaIPDqlCAGopPYFQCWa629/Todo?t=3I8Kydck8rMOoXP6-0
+### Features
 
-Open `todo.html` to view the local page with the Figma Make embed.
+- Create, edit, complete, prioritize, recategorize, and delete tasks
+- Clear all completed tasks
+- Backend persistence in `backend/data/todos.json`
+- Frontend served directly by the backend at `http://localhost:4050`
+
+### Run The App
+
+1. Open PowerShell in `Figma-design/backend`
+2. Run:
+
+   ```powershell
+   npm.cmd run start
+   ```
+
+3. Open:
+
+   ```text
+   http://localhost:4050
+   ```
+
+### Useful Commands
+
+```powershell
+npm.cmd run check
+npm.cmd run dev
+```
+
+You can also run the same app from `Figma-design/frontend` if that is the
+folder you already opened in the terminal:
+
+```powershell
+npm.cmd run start
+```

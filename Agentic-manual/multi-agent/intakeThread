@@ -1,0 +1,28 @@
+intakeThread
+============
+
+Purpose
+-------
+This thread receives the raw to-do text and turns it into a clean task list for the rest of the workflow.
+
+Agent
+-----
+`Intake Agent`
+
+Input
+-----
+Raw to-do text from the learner.
+
+Decision
+--------
+- Which lines are valid tasks?
+- Which separators or blank lines should be removed?
+
+Output
+------
+- cleaned task list
+- handoff to `priorityThread`
+
+Stage Focus
+-----------
+Understanding the messy input and preparing explicit task items for scoring.

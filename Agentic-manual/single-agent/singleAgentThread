@@ -1,0 +1,60 @@
+singleAgentThread
+=================
+
+Purpose
+-------
+This is the single visible thread for the todo application single-agent workflow.
+
+Agent
+-----
+`Single Agent`
+
+What This Thread Owns
+---------------------
+- receives the raw to-do text
+- cleans the input into task candidates
+- scores and categorizes the tasks
+- builds the draft board
+- reviews the board for problems
+- adds clarification notes when needed
+- returns the final prioritized board
+
+Input
+-----
+Raw to-do text from the learner, for example:
+
+`Prepare slides tomorrow`
+`Email mentor`
+`Buy snacks`
+
+Decision Points
+---------------
+- Which lines are valid tasks?
+- Which tasks are urgent, important, vague, or missing owner details?
+- Which tasks belong in `today`, `thisWeek`, or `later`?
+- Does the board need review warnings or clarification notes?
+
+Output
+------
+- workflow stages for the single-agent run
+- one completed thread record named `singleAgentThread`
+- final task board grouped into `today`, `thisWeek`, and `later`
+
+Stage Flow
+----------
+1. Understanding
+   Read the raw list and clean it into task candidates.
+2. Planning
+   Add category, urgency, importance, and priority signals.
+3. Executing
+   Build the first prioritized task board.
+4. Reviewing
+   Check overload, vague tasks, and missing owner details.
+5. Adjusting
+   Annotate risky tasks while keeping the useful schedule.
+6. Completed
+   Return the final board and expose the whole reasoning trail in one thread.
+
+Why The Demo Uses One Thread
+----------------------------
+The todo single-agent route is designed to show one continuous chain of reasoning. Students should be able to trace the whole workflow without switching across specialist lanes or handoff threads.
